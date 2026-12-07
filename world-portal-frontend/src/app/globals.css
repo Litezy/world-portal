@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "../ws/platform-switcher.css";
+@import "../ws/nav/nav.css";
 
 @custom-variant dark (&:is(.dark *));
 
