@@ -8,3 +8,5 @@ public
 next-env.d.ts
 # Vendored from worldstreet/design-system (scripts/vendor.mjs); never edited here.
 src/ws
+worldstreet
+.claude

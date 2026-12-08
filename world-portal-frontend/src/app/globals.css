@@ -1,133 +1,98 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+/* Joshua Miller's WorldStreet design system (adopted 8 Dec 2026): its tokens, fonts (Geist, Geist Mono, Manrope),
+   liquid glass and the shadcn names (--background, --card, --border …) for both themes. The E-Embassy brand
+   (sky blue) comes from data-platform="embassy" on <html> (src/app/layout.tsx). ../../worldstreet/ is synced from the
+   @worldstreet registry (`npx shadcn@latest add @worldstreet/foundation --overwrite`); never edit it, never run
+   its setup.mjs on this file. */
+@import "../../worldstreet/styles/index.css";
 @import "../ws/nav/nav.css";
 
 @custom-variant dark (&:is(.dark *));
 
 /* ---------------------------------------------------------------------------
- * Design tokens
- * Brand colour is #0050C0, sampled from the logo's swoosh only (not the
- * wordmark or the gold "by Worldstreet" tagline, which stay baked into the
- * logo image itself and are not exposed as a reusable UI colour). Components
- * only ever reference the semantic layer (--primary, --muted-foreground,
- * ...), so re-branding means editing the ramp below and nothing else.
+ * Design tokens: a bridge onto the design system.
+ * The DS defines the shadcn names (--background, --card, --muted, --border,
+ * --ring, --destructive, --sidebar, --chart-1..5 …) in both themes, so they are
+ * not set here. E-Embassy keeps its OWN names (brand/cyan/ink ramps, --primary,
+ * the status -text/-wash pairs, --field, --primary-button …) so components keep
+ * their classes; their values now point at the DS. The pre-DS hand-tuned palette
+ * is in git history (before feat/ws-nav's DS commit).
  * ------------------------------------------------------------------------- */
 :root {
   --radius: 1rem;
 
-  /*
- * Brand ramp, sampled from the E-Embassy logo's swoosh.
- *   #0050C0  the deep blue swoosh (upper wing) — the anchor, and --primary
- *   #00B8F8  the cyan swoosh (lower wing)      — --secondary/--accent
- *   the red hairline edge is NOT reused as a UI colour — --destructive keeps
- *   its own pre-existing red (see below) rather than the logo's.
- */
-  --brand-50: #eef4ff;
-  --brand-100: #d8e6ff;
-  --brand-200: #bcd4ff;
-  --brand-300: #8eb7ff;
-  --brand-400: #5990ff;
-  --brand-500: #2f6ef0;
-  --brand-600: #0050c0;
-  --brand-700: #0040a8;
-  --brand-800: #003a96;
-  --brand-900: #0b326d;
-  --brand-950: #071f45;
+  /* Brand ramp: the DS's E-Embassy colour (azure, #00BAF4 at 500). */
+  --brand-50: var(--color-azure-50);
+  --brand-100: var(--color-azure-100);
+  --brand-200: var(--color-azure-200);
+  --brand-300: var(--color-azure-300);
+  --brand-400: var(--color-azure-400);
+  --brand-500: var(--color-azure-500);
+  --brand-600: var(--color-azure-600);
+  --brand-700: var(--color-azure-700);
+  --brand-800: var(--color-azure-800);
+  --brand-900: var(--color-azure-900);
+  --brand-950: var(--color-azure-950);
 
-  /* Primary interaction states, named per the brand spec (aliased onto the
-   * ramp so each value is defined exactly once). */
-  --primary-hover: var(--brand-700);
-  --primary-active: var(--brand-800);
-  --primary-subtle: #e6eefa;
+  --primary-hover: var(--ws-brand-solid-hover);
+  --primary-active: var(--ws-brand-border);
+  --primary-subtle: var(--ws-brand-bg-subtle);
 
-  /* Cyan — the lower swoosh. */
-  --cyan-300: #7ddcff;
-  --cyan-400: #38ceff;
-  --cyan-500: #00b8f8;
-  --cyan-600: #0296cb;
-  --cyan-700: #0a76a3;
+  /* The companion blue (was the logo's cyan swoosh): the DS's sky ramp. */
+  --cyan-300: var(--color-sky-300);
+  --cyan-400: var(--color-sky-400);
+  --cyan-500: var(--color-sky-500);
+  --cyan-600: var(--color-sky-600);
+  --cyan-700: var(--color-sky-700);
 
-  /* Neutrals — cool near-black through to the section greys in the design */
-  --ink-950: #0b0c0e;
-  --ink-900: #141619;
-  --ink-800: #1d2024;
-  --ink-700: #2c3036;
-  --ink-500: #6b7076;
-  --ink-400: #9aa0a6;
-  --ink-200: #dfe2e4;
-  --ink-100: #eef0f1;
-  --ink-50: #f7f8f8;
+  /* Neutrals: the DS's zinc. Dark inverts them below. */
+  --ink-950: var(--color-zinc-950);
+  --ink-900: var(--color-zinc-900);
+  --ink-800: var(--color-zinc-800);
+  --ink-700: var(--color-zinc-700);
+  --ink-500: var(--color-zinc-500);
+  --ink-400: var(--color-zinc-400);
+  --ink-200: var(--color-zinc-200);
+  --ink-100: var(--color-zinc-100);
+  --ink-50: var(--color-zinc-50);
 
-  --background: #ffffff;
-  --foreground: var(--ink-900);
-  --card: #ffffff;
-  --card-foreground: var(--ink-900);
-  --popover: #ffffff;
-  --popover-foreground: var(--ink-900);
+  /* --primary is mostly TEXT here (text-primary: links, active icons), so it is the DS's brand text stop, which
+   * reads on both themes; a filled primary takes --primary-foreground. The headline button is --primary-button. */
+  --primary: var(--ws-brand-text);
+  --primary-foreground: var(--ws-inverse-on-solid);
 
-  --primary: var(--brand-600);
-  --primary-foreground: #ffffff;
-  --secondary: var(--ink-100);
-  --secondary-foreground: var(--ink-900);
-  --muted: var(--ink-100);
-  --muted-foreground: var(--ink-500);
-  --accent: var(--cyan-500);
-  --accent-foreground: #04263a;
+  --success: var(--ws-success-solid);
+  --success-foreground: var(--ws-success-on-solid);
+  --warning: var(--ws-warning-solid);
+  --warning-foreground: var(--ws-warning-on-solid);
+  --info: var(--ws-info-solid);
+  --info-foreground: var(--ws-info-on-solid);
 
-  --success: #178a4e;
-  --success-foreground: #f2fbf5;
-  /* Warning is its own semantic amber, independent of brand — carries
-   * meaning (caution), not identity, so it doesn't move with the palette. */
-  --warning: #febd10;
-  --warning-foreground: #17130a;
-  /* Destructive keeps its pre-existing red rather than the logo's hairline
-   * red — the logo's red is a thin decorative edge, not tuned for UI use,
-   * and this app already had a dedicated error red before the rebrand. */
-  --destructive: #e01b23;
-  --destructive-foreground: #fef4f3;
-  --info: var(--cyan-500);
-  --info-foreground: #04263a;
+  /* Status on tinted surfaces — badges, notices, KPI icon tiles: the DS's text and subtle-background pairs. */
+  --success-text: var(--ws-success-text);
+  --warning-text: var(--ws-warning-text);
+  --destructive-text: var(--ws-error-text);
+  --info-text: var(--ws-info-text);
+  --success-wash: var(--ws-success-bg-subtle);
+  --warning-wash: var(--ws-warning-bg-subtle);
+  --destructive-wash: var(--ws-error-bg-subtle);
+  --info-wash: var(--ws-info-bg-subtle);
 
-  /* Status on tinted surfaces — badges, notices, KPI icon tiles. The fills
-   * above are too light to read as text on white (warning is ~1.6:1), so each
-   * status has a `-text` shade that clears 4.5:1 on --card and on its own
-   * `-wash` in both themes (src/app/__tests__/contrast.test.ts). */
-  --success-text: #11673a;
-  --warning-text: #7a5000;
-  --destructive-text: #b3121a;
-  --info-text: #085f84;
-  --success-wash: color-mix(in oklab, var(--success) 14%, transparent);
-  --warning-wash: color-mix(in oklab, var(--warning) 14%, transparent);
-  --destructive-wash: color-mix(in oklab, var(--destructive) 14%, transparent);
-  --info-wash: color-mix(in oklab, var(--info) 14%, transparent);
+  /* Form field surface (the DS's field fill), and the page colour once focused. */
+  --field: var(--ws-surface-hover);
+  --field-focus: var(--ws-bg-canvas);
 
-  --border: var(--ink-200);
-  --input: var(--ink-200);
-  --ring: var(--brand-600);
+  /* The filled primary button (.glass-primary): the DS's brand fill and the text made for it. */
+  --primary-button: var(--ws-brand-solid);
+  --primary-button-foreground: var(--ws-brand-on-solid);
 
-  /* Form field surface. A field's fill has to move with `--foreground`, or the
-   * text sits on a background of its own brightness. */
-  --field: var(--ink-50);
-  --field-focus: #ffffff;
-
-  /* The filled primary button (.glass-primary): its fill and the text on it.
-   * White on the blue; WorldStreet gold carries ink instead. */
-  --primary-button: var(--brand-600);
-  --primary-button-foreground: #ffffff;
-
-  /* The admin sidebar sits a step apart from the page. */
-  --sidebar: var(--ink-50);
-
-  /* The colour menu's swatches: each palette's own colours, never re-pointed. */
-  --swatch-embassy: linear-gradient(135deg, #0050c0, #00b8f8);
+  /* The colour menu's swatches: each palette's own colours. */
+  --swatch-embassy: linear-gradient(135deg, var(--color-azure-700), var(--color-azure-400));
   --swatch-worldstreet: linear-gradient(135deg, #facc15, #eab308 55%, #1c1917 55%);
 
-  /* Chart series. Validated for CVD separation and lightness on both surfaces;
-   * slot 1 is the brand ramp. Assign in order, never cycle. */
-  --chart-1: var(--brand-600);
-  --chart-2: #2a78d6;
-  --chart-3: #e87ba4;
-  --chart-grid: var(--ink-200);
+  /* Chart series --chart-1..5 come from the DS (the same on every platform). */
+  --chart-grid: var(--ws-border-default);
 
   /* The console dashboard's own palette — the colours its charts already
    * used, moved here unchanged so no component carries a hex value. Every
@@ -163,61 +128,22 @@
   --glass-shadow: 12 14 18;
 }
 
+/* Dark: the DS switches every --ws-* (and so everything bridged above) on html.dark, which next-themes sets.
+ * Only the ink ramp inverts by hand, and the glass triplets. */
 .dark {
-  --ink-950: #0b0c0e;
-  --ink-900: #f4f5f6;
-  --ink-800: #e4e7eb;
-  --ink-700: #cbd5e1;
-  --ink-500: #94a3b8;
-  --ink-400: #64748b;
+  --ink-950: var(--color-zinc-950);
+  --ink-900: var(--color-zinc-50);
+  --ink-800: var(--color-zinc-200);
+  --ink-700: var(--color-zinc-300);
+  --ink-500: var(--color-zinc-400);
+  --ink-400: var(--color-zinc-500);
   --ink-200: rgb(255 255 255 / 16%);
-  --ink-100: #1d2024;
-  --ink-50: #141619;
-
-  --background: #0b0c0e;
-  --foreground: #f4f5f6;
-  --card: #141619;
-  --card-foreground: #f4f5f6;
-  --popover: #141619;
-  --popover-foreground: #f4f5f6;
-
-  /* Lightened for legibility as text/icon/border color directly on the dark
-   * background — #0050C0 itself only reaches ~2.7:1 there. Filled buttons
-   * (.glass-primary) are exempt: their background is the same brand-blue
-   * gradient in both themes, so they keep white text regardless of theme
-   * rather than pairing with this lightened value. */
-  --primary: #4d8ae0;
-  --primary-foreground: #071f45;
-  --secondary: #1d2024;
-  --secondary-foreground: #f4f5f6;
-  --muted: #1d2024;
-  --muted-foreground: #9aa0a6;
-  --accent: var(--cyan-400);
-  --accent-foreground: #04263a;
-
-  /* Lifted for the dark surfaces; the washes reuse the fills above. */
-  --success-text: #63d69a;
-  --warning-text: #fcd062;
-  --destructive-text: #ff8a8f;
-  --info-text: #6fd8ff;
-
-  --border: rgb(255 255 255 / 12%);
-  --input: rgb(255 255 255 / 16%);
-  --ring: var(--primary);
-
-  --field: #1d2024;
-  --field-focus: #141619;
+  --ink-100: var(--color-zinc-800);
+  --ink-50: var(--color-zinc-900);
 
   --glass-tint: 30 33 38;
   --glass-edge: 255 255 255;
   --glass-shadow: 0 0 0;
-
-  --chart-1: #c98500;
-  --chart-2: #3987e5;
-  --chart-3: #d55181;
-  --chart-grid: rgb(255 255 255 / 12%);
-
-  --sidebar: #08090b;
 }
 
 /* ---------------------------------------------------------------------------
@@ -428,9 +354,7 @@ html.dark[data-palette="worldstreet"] {
   --color-ink-900: var(--ink-900);
   --color-ink-950: var(--ink-950);
 
-  --font-sans: var(--font-sans-family), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display-family), Georgia, "Times New Roman", serif;
-  --font-logo: var(--font-logo-family), Georgia, serif;
+  /* Fonts: the design system's (font-sans = Geist, font-display = Manrope, font-mono = Geist Mono). */
 
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
@@ -440,6 +364,61 @@ html.dark[data-palette="worldstreet"] {
   --radius-3xl: 2rem;
 
   --ease-glass: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* The menus' shadow (shadow-popover): the DS's floating-layer shadow. */
+  --shadow-popover: var(--ws-shadow-overlay);
+}
+
+/* The DS replaces Tailwind's default scales with its own (text-14, shadow-raised …). E-Embassy keeps its sizes:
+   the defaults it uses come back here, after the DS. Tailwind v4's own values (as Crypto does). */
+@theme {
+  --text-xs: 0.75rem;
+  --text-xs--line-height: calc(1 / 0.75);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --text-base: 1rem;
+  --text-base--line-height: calc(1.5 / 1);
+  --text-lg: 1.125rem;
+  --text-lg--line-height: calc(1.75 / 1.125);
+  --text-xl: 1.25rem;
+  --text-xl--line-height: calc(1.75 / 1.25);
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: calc(2 / 1.5);
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: calc(2.25 / 1.875);
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: calc(2.5 / 2.25);
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 1;
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 1;
+  --text-7xl: 4.5rem;
+  --text-7xl--line-height: 1;
+  --font-weight-thin: 100;
+  --font-weight-extralight: 200;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 2;
+  --tracking-tighter: -0.05em;
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  --tracking-widest: 0.1em;
+  --shadow-2xs: 0 1px rgb(0 0 0 / 0.05);
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
 }
 
 @layer base {
@@ -465,9 +444,27 @@ html.dark[data-palette="worldstreet"] {
     @apply outline-2 outline-offset-2 outline-ring;
   }
 
-  ::selection {
-    background: var(--cyan-300);
-    color: #04263a;
+  /* Text selection comes from the DS (a brand tint). */
+
+  /* The DS's type rule: headings of 24px and up are Manrope (smaller ones stay Geist). */
+  :is(h1, h2, h3):is(
+      [class*="text-2xl"],
+      [class*="text-3xl"],
+      [class*="text-4xl"],
+      [class*="text-5xl"],
+      [class*="text-6xl"],
+      [class*="text-[24px]"],
+      [class*="text-[26px]"],
+      [class*="text-[28px]"],
+      [class*="text-[30px]"],
+      [class*="text-[32px]"],
+      [class*="text-[34px]"],
+      [class*="text-[38px]"],
+      [class*="text-[42px]"],
+      [class*="text-[44px]"],
+      [class*="text-[56px]"]
+    ) {
+    font-family: var(--ws-font-family-brand);
   }
 }
 
@@ -608,11 +605,11 @@ html.dark[data-palette="worldstreet"] {
     border: 1px solid rgb(255 255 255 / 0.28);
     box-shadow:
       /* The cyan catch-light along the top edge, straight off the logo. */
-      inset 0 1px 0 0 rgb(126 220 255 / 0.85),
+      inset 0 1px 0 0 color-mix(in srgb, var(--cyan-300) 85%, transparent),
       inset 0 -2px 5px 0 rgb(7 31 69 / 0.45),
       inset 0 0 20px 0 rgb(255 255 255 / 0.14),
       0 1px 1px 0 rgb(7 31 69 / 0.22),
-      0 8px 18px -6px rgb(0 80 193 / 0.5),
+      0 8px 18px -6px color-mix(in srgb, var(--primary-button) 50%, transparent),
       0 20px 42px -22px rgb(7 31 69 / 0.55);
   }
 
@@ -774,21 +771,11 @@ html.dark[data-palette="worldstreet"] {
 }
 
 @layer utilities {
-  /* The wordmark. SOFT rounds the terminals, WONK swaps in the alternate
-   * splayed forms — together they are what stop it reading as generic serif. */
-  .font-logo {
-    font-family: var(--font-logo);
-    font-weight: 600;
-    font-variation-settings:
-      "SOFT" 40,
-      "WONK" 1,
-      "opsz" 26;
-  }
-
-  /* Mixed-typeface headings: sans for the statement, serif italic for the turn. */
+  /* A heading's second half (the "turn"). It was a serif italic; on the design system it is Manrope, upright:
+   * Manrope has no italic, and a synthetic slant reads as a mistake. */
   .heading-serif {
-    font-family: var(--font-display);
-    font-style: italic;
+    font-family: var(--ws-font-family-brand);
+    font-style: normal;
     font-weight: 500;
     letter-spacing: -0.01em;
   }

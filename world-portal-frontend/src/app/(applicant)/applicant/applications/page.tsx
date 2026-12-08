@@ -509,7 +509,7 @@ export default function ApplicantApplicationsPage() {
                   </ol>
                 </div>
               ) : (
-                <div className="space-y-4 rounded-2xl border border-border bg-[#111625]/40 p-5 dark:bg-card">
+                <div className="space-y-4 rounded-2xl border border-border bg-ink-900/40 p-5 dark:bg-card">
                   <h4 className="text-xs font-bold tracking-wider text-muted-foreground uppercase">
                     e-Passport Processing Timeline
                   </h4>

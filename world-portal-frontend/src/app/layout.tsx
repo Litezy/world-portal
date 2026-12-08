@@ -7,7 +7,6 @@ import { JsonLd } from "@/components/common/json-ld";
 import { Providers } from "@/components/providers";
 import { WORLDSTREET_SIGN_IN_URL, WORLDSTREET_SIGN_UP_URL } from "@/config/auth";
 import { siteConfig } from "@/config/site";
-import { fontVariables } from "@/lib/fonts";
 import { organizationJsonLd } from "@/lib/seo";
 
 import "./globals.css";
@@ -56,7 +55,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       signUpUrl={WORLDSTREET_SIGN_UP_URL}
       telemetry={false}
     >
-      <html lang="en" suppressHydrationWarning className={fontVariables}>
+      {/* Joshua Miller's WorldStreet design system: data-platform="embassy" gives the E-Embassy brand and
+          globals.css brings its fonts. next-themes sets html.dark, the DS's dark switch. */}
+      <html lang="en" suppressHydrationWarning data-platform="embassy">
         <body className="flex min-h-dvh flex-col">
           <a
             href="#main"

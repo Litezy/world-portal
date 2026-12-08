@@ -46,7 +46,10 @@ export function ApplicantTopbar() {
   const items = useBasketStore((s) => s.items);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl backdrop-saturate-150">
+    <header className="sticky top-0 z-40">
+      {/* The DS's liquid glass on its own layer, so the switcher's panel inside the bar never sits under a
+          backdrop-filter ancestor (glass on glass). The glass draws its own rim, so no border. */}
+      <div aria-hidden className="liquid-glass pointer-events-none absolute inset-0 -z-10" />
       <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6 lg:px-6">
         {/* Below lg there's no sidebar, so the switcher sits in the bar. */}
         <span className="contents lg:hidden">

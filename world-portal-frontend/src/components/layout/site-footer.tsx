@@ -117,15 +117,26 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/45 lg:mt-20">
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span>
-              © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
-            </span>
-            <span aria-hidden className="hidden text-white/30 sm:inline">
-              ·
-            </span>
-            <span>A {siteConfig.parent} service</span>
-          </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span>
+                © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+              </span>
+              <span aria-hidden className="hidden text-white/30 sm:inline">
+                ·
+              </span>
+              <span>A {siteConfig.parent} service</span>
+            </p>
+            {/* Required by the design system's licence: keep it. */}
+            <a
+              href="https://worldstreet-ds.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-white"
+            >
+              Built with the WorldStreet design system by Joshua Miller
+            </a>
+          </div>
           <div className="flex items-center gap-6">
             <a href="#" className="transition-colors hover:text-white">
               Privacy
