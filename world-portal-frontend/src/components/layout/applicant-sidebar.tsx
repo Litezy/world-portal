@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { applicantNav } from "@/config/applicant-navigation";
+import { WsDock } from "@/ws/nav/dock";
 import { WsRail } from "@/ws/nav/rail";
 
 /**
@@ -54,5 +55,25 @@ export function ApplicantSidebar() {
     <div className="hidden lg:block">
       <ApplicantRail />
     </div>
+  );
+}
+
+/** Phone dock (below lg, where the rail is hidden): the four console destinations either side of the switcher. */
+export function ApplicantDock() {
+  const pathname = usePathname();
+  return (
+    <WsDock
+      current="embassy"
+      name="E-Embassy"
+      homeHref="/"
+      linkAs={Link}
+      upTo="lg"
+      items={applicantNav.map(({ title, href, icon: Icon, exact }) => ({
+        href,
+        label: { Overview: "Overview", "My Applications": "Applications", "Hired Professionals": "Hires", Settings: "Settings" }[title] ?? title,
+        active: exact ? pathname === href : pathname.startsWith(href),
+        icon: <Icon />,
+      }))}
+    />
   );
 }

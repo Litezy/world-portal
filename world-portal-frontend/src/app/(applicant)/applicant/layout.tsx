@@ -1,7 +1,7 @@
 import * as React from "react";
 import { unstable_rethrow } from "next/navigation";
 
-import { ApplicantSidebar } from "@/components/layout/applicant-sidebar";
+import { ApplicantDock, ApplicantSidebar } from "@/components/layout/applicant-sidebar";
 import { ApplicantTopbar } from "@/components/layout/applicant-topbar";
 import { applicantBackend } from "@/server/applicant/backend";
 
@@ -45,10 +45,11 @@ export default async function ApplicantStandaloneLayout({
         {/* Topbar matching /agency & /admin */}
         <ApplicantTopbar />
 
-        <main id="main" className="flex-1 px-4 py-6 sm:px-6 lg:px-6 lg:py-8">
+        <main id="main" className="flex-1 px-4 pt-6 pb-28 sm:px-6 lg:px-6 lg:py-8">
           <div className="mx-auto w-full max-w-[1440px]">{children}</div>
         </main>
       </div>
+      <ApplicantDock />
     </div>
   );
 }

@@ -63,7 +63,7 @@ export function VividVoiceControl() {
 
   if (!isLive) {
     return (
-      <div className="fixed right-5 bottom-5 z-50 max-md:bottom-20">
+      <div className="fixed right-5 bottom-5 z-50 max-lg:bottom-24">
         <SilkOrb
           state={state}
           onClick={start}
@@ -76,7 +76,7 @@ export function VividVoiceControl() {
   }
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-5 z-50 flex justify-center px-4 max-md:bottom-20">
+    <div className="pointer-events-none fixed inset-x-0 bottom-5 z-50 flex justify-center px-4 max-lg:bottom-24">
       <div className="pointer-events-auto flex items-center gap-1 rounded-full bg-ink-950/90 py-1.5 pr-2 pl-1.5 shadow-[0_12px_40px_rgba(5,13,36,0.35)] backdrop-blur-xl">
         <SilkOrb
           state={state}
