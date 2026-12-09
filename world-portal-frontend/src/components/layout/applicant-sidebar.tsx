@@ -70,7 +70,13 @@ export function ApplicantDock() {
       upTo="lg"
       items={applicantNav.map(({ title, href, icon: Icon, exact }) => ({
         href,
-        label: { Overview: "Overview", "My Applications": "Applications", "Hired Professionals": "Hires", Settings: "Settings" }[title] ?? title,
+        label:
+          {
+            Overview: "Overview",
+            "My Applications": "Applications",
+            "Hired Professionals": "Hires",
+            Settings: "Settings",
+          }[title] ?? title,
         active: exact ? pathname === href : pathname.startsWith(href),
         icon: <Icon />,
       }))}

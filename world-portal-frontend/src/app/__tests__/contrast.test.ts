@@ -42,7 +42,13 @@ describe("theme tokens", () => {
   });
 
   it("leaves the shadcn names to the design system", () => {
-    for (const name of ["background", "foreground", "card", "muted-foreground", "border"]) {
+    for (const name of [
+      "background",
+      "foreground",
+      "card",
+      "muted-foreground",
+      "border",
+    ]) {
       expect(root[name]).toBeUndefined();
     }
   });

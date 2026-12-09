@@ -1,16 +1,13 @@
 "use client";
 
-import { useTheme } from "next-themes";
-
 import { Toaster as Sonner, type ToasterProps } from "sonner";
 
 /** Mounted once in the root provider tree; call `toast()` from anywhere. */
 export function Toaster(props: ToasterProps) {
-  const { resolvedTheme } = useTheme();
-
   return (
     <Sonner
-      theme={(resolvedTheme as ToasterProps["theme"]) ?? "system"}
+      // One light theme (ThemeProvider forces it); resolvedTheme would follow an old stored choice.
+      theme="light"
       position="top-right"
       richColors
       closeButton
