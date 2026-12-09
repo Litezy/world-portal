@@ -25,11 +25,19 @@ export function buildMetadata({
   // The root layout declares `title.template = "%s | E-Embassy"`, so a page
   // returns its bare title and lets the template add the suffix exactly once.
   // The social cards get the fully-resolved string, since no template runs there.
-  const resolvedTitle = title ? `${title} | ${siteConfig.name}` : siteConfig.name;
-  // Omitted -> Next falls back to app/opengraph-image.tsx.
-  const images = image
-    ? [{ url: absoluteUrl(image), width: 1200, height: 630, alt: resolvedTitle }]
-    : undefined;
+  const resolvedTitle = title
+    ? `${title} | ${siteConfig.name}`
+    : `${siteConfig.name}: ${siteConfig.tagline}`;
+  // A page's own `openGraph` replaces the root layout's, so the shared card
+  // (app/opengraph-image.tsx) has to be named here or it is lost.
+  const images = [
+    {
+      url: absoluteUrl(image ?? "/opengraph-image"),
+      width: 1200,
+      height: 630,
+      alt: resolvedTitle,
+    },
+  ];
 
   return {
     // Omitted entirely when a page has no title of its own, so the root

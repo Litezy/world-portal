@@ -1,19 +1,77 @@
-import { clsx, type ClassValue } from "clsx";
+import { type ClassValue, clsx } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
-import { env } from "@/config/env";
+import { siteConfig } from "@/config/site";
 
 // worldstreet token names, so p-4 and p-card-sm conflict and text-14 is a size, not a color.
 // kept inline because this file ships in the registry; npm run tokens:check fails if they drift from tokens/*.json
-const SPACING_ROLES = ["control-x-sm", "control-x", "control-x-lg", "icon-gap", "stack-xs", "stack-sm", "stack-grid", "stack-md", "stack-lg", "stack-xl", "card-sm", "card", "section", "gutter"];
+const SPACING_ROLES = [
+  "control-x-sm",
+  "control-x",
+  "control-x-lg",
+  "icon-gap",
+  "stack-xs",
+  "stack-sm",
+  "stack-grid",
+  "stack-md",
+  "stack-lg",
+  "stack-xl",
+  "card-sm",
+  "card",
+  "section",
+  "gutter",
+];
 const TEXT_SIZES = ["12", "14", "16", "20", "24", "32", "40", "48", "60", "76"];
 const RADIUS_ROLES = ["control", "panel", "card", "dialog", "pill"];
 const SHADOW_ROLES = ["raised", "overlay", "modal"];
 const OPACITY_ROLES = ["disabled", "dim"];
 const DURATION_ROLES = ["fast", "standard", "slow", "considered", "spin", "pulse"];
 const EASE_ROLES = ["standard", "exit", "in-out"];
-const Z_ROLES = ["header", "floating", "overlay", "popover", "toast", "tooltip", "skip"];
-const SIZE_NAMES = {"size":["control-xs","control-sm","control-md","control-lg","control-xl","icon-sm","icon-md","icon-lg","icon-xl","icon-2xl","glyph-xs","glyph-sm","avatar-xs","avatar-sm","avatar-md","avatar-lg","avatar-xl","avatar-2xl","indicator-xs","indicator-sm"],"h":["control-xs","control-sm","control-md","control-lg","control-xl","target","header"],"w":["sidebar","rail"],"min-w":["target"],"max-w":["sheet"]};
+const Z_ROLES = [
+  "header",
+  "floating",
+  "overlay",
+  "popover",
+  "toast",
+  "tooltip",
+  "skip",
+];
+const SIZE_NAMES = {
+  size: [
+    "control-xs",
+    "control-sm",
+    "control-md",
+    "control-lg",
+    "control-xl",
+    "icon-sm",
+    "icon-md",
+    "icon-lg",
+    "icon-xl",
+    "icon-2xl",
+    "glyph-xs",
+    "glyph-sm",
+    "avatar-xs",
+    "avatar-sm",
+    "avatar-md",
+    "avatar-lg",
+    "avatar-xl",
+    "avatar-2xl",
+    "indicator-xs",
+    "indicator-sm",
+  ],
+  h: [
+    "control-xs",
+    "control-sm",
+    "control-md",
+    "control-lg",
+    "control-xl",
+    "target",
+    "header",
+  ],
+  w: ["sidebar", "rail"],
+  "min-w": ["target"],
+  "max-w": ["sheet"],
+};
 
 const twMerge = extendTailwindMerge({
   extend: {
@@ -46,16 +104,9 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-/**
- * Absolute URL against the configured site origin — needed for OG tags and
- * canonicals.
- *
- * The origin comes from the validated `env` rather than raw `process.env`: a
- * declared-but-empty NEXT_PUBLIC_SITE_URL is `""`, which `??` happily passes
- * through to `new URL()` as an invalid base and fails the production build.
- */
+/** Absolute URL on the production host (`siteConfig.url`): needed for OG tags and canonicals. */
 export function absoluteUrl(path = "/") {
-  return new URL(path, env.NEXT_PUBLIC_SITE_URL).toString();
+  return new URL(path, siteConfig.url).toString();
 }
 
 export function formatCurrency(amount: number, currency = "USD", locale = "en-US") {

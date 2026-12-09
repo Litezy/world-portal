@@ -1,9 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { useTheme } from "next-themes";
 
-import { Monitor, Moon, Palette, Sun } from "lucide-react";
+import { Palette } from "lucide-react";
 
 import { Logo } from "@/components/common/logo";
 import { Button } from "@/components/ui/button";
@@ -13,7 +12,6 @@ import {
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
@@ -23,7 +21,6 @@ import {
   parseAdminPalette,
 } from "@/config/admin-palette";
 import { appearance as copy } from "@/content/admin";
-import { useMounted } from "@/hooks/use-mounted";
 import { cn } from "@/lib/utils";
 
 type PaletteState = { palette: AdminPalette; setPalette: (next: AdminPalette) => void };
@@ -128,9 +125,6 @@ export function AppearanceMenu({
   className?: string;
 }) {
   const { palette, setPalette } = useAdminPalette();
-  const { theme, setTheme } = useTheme();
-  const mounted = useMounted();
-  const mode = mounted ? (theme ?? "system") : "system";
 
   return (
     <DropdownMenu>
@@ -179,24 +173,6 @@ export function AppearanceMenu({
               {copy.palettes[option]}
             </DropdownMenuRadioItem>
           ))}
-        </DropdownMenuRadioGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuLabel className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
-          {copy.mode}
-        </DropdownMenuLabel>
-        <DropdownMenuRadioGroup value={mode} onValueChange={setTheme}>
-          <DropdownMenuRadioItem value="light" className="gap-2.5">
-            <Sun className="size-4" />
-            {copy.modes.light}
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="dark" className="gap-2.5">
-            <Moon className="size-4" />
-            {copy.modes.dark}
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="system" className="gap-2.5">
-            <Monitor className="size-4" />
-            {copy.modes.system}
-          </DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>

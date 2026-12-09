@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/start"), lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: url("/passport"), lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: url("/apply"), lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: url("/hire"), lastModified, changeFrequency: "monthly", priority: 0.7 },
     ...servicePages.map((s) => ({
       url: url(`/services/${s.slug}`),
       lastModified,

@@ -3,7 +3,15 @@ import { unstable_rethrow } from "next/navigation";
 
 import { ApplicantDock, ApplicantSidebar } from "@/components/layout/applicant-sidebar";
 import { ApplicantTopbar } from "@/components/layout/applicant-topbar";
+import { buildMetadata } from "@/lib/seo";
 import { applicantBackend } from "@/server/applicant/backend";
+
+// The console is private: one title for its client pages, and kept out of search.
+export const metadata = buildMetadata({
+  title: "Your console",
+  path: "/applicant",
+  noIndex: true,
+});
 
 /**
  * Onboarding is joining: every WorldStreet account may use E-Embassy, and the

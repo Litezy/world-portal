@@ -23,13 +23,11 @@ export const login = {
   backToSite: adminBrand.backToSite,
 } as const;
 
-/** The appearance menu: colours on top of light / dark. */
+/** The appearance menu: the console's colours (the site has one light theme). */
 export const appearance = {
   label: "Appearance",
   colours: "Colours",
-  mode: "Mode",
   palettes: { embassy: "E-Embassy blue", worldstreet: "WorldStreet gold" },
-  modes: { light: "Light", dark: "Dark", system: "Match my device" },
 } as const;
 
 /** Settings → team (`features/settings/components/team-list.tsx`, invite modal). */

@@ -9,7 +9,6 @@ import { ArrowUpRight, LogOut, Menu, Search, Settings, X } from "lucide-react";
 import { UserAvatar } from "@/components/admin/user-avatar";
 import { Logo } from "@/components/common/logo";
 import { NotificationCenter } from "@/components/common/notification-center";
-import { ThemeToggle } from "@/components/common/theme-toggle";
 import { AgencyNav } from "@/components/layout/agency-nav";
 import { Button } from "@/components/ui/button";
 import {
@@ -116,7 +115,7 @@ export function AgencyTopbar({ user }: { user: ClientAgencyUser }) {
                 <X className="size-3.5" />
               </button>
             ) : (
-              <kbd className="hidden items-center gap-0.5 rounded border border-border/60 bg-background px-1.5 font-mono text-[10px] text-muted-foreground md:inline-flex">
+              <kbd className="rounded hidden items-center gap-0.5 border border-border/60 bg-background px-1.5 font-mono text-[10px] text-muted-foreground md:inline-flex">
                 ⌘K
               </kbd>
             )}
@@ -125,7 +124,6 @@ export function AgencyTopbar({ user }: { user: ClientAgencyUser }) {
 
         <div className="ml-auto flex items-center gap-2">
           <NotificationCenter recipientId={user.agencyId} recipientType="AGENCY" />
-          <ThemeToggle />
 
           <Button
             asChild

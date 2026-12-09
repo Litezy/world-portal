@@ -1,5 +1,3 @@
-import { env } from "@/config/env";
-
 export const siteConfig = {
   name: "E-Embassy",
   /** Shown in the logo lockup as "by Worldstreet". */
@@ -7,8 +5,12 @@ export const siteConfig = {
   wordmark: "EXPLORE",
   tagline: "Visas, flights and journeys worth the trip",
   description:
-    "Licensed visa consultants, flights and hotels booked in hours, and curated travel experiences — handled end to end by one team.",
-  url: env.NEXT_PUBLIC_SITE_URL,
+    "Licensed visa consultants, flights and hotels booked in hours, and curated travel experiences, handled end to end by one team.",
+  /**
+   * The production host, for canonicals, Open Graph, the sitemap and robots. Staging and previews
+   * point at it too, so search engines only ever credit production.
+   */
+  url: "https://embassy.worldstreetgold.com",
   locale: "en_US",
   contact: {
     phone: "+1 980 971-24-19",

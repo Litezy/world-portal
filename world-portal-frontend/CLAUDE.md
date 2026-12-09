@@ -379,12 +379,10 @@ arrive through the store, and that file is deleted rather than edited.
 
 ## Non-negotiables
 
-- **Light and dark are both supported, behind `ThemeToggle`.** `ThemeProvider`
-  stores the choice under its own key, `e-embassy-theme`, never the generic
-  `theme`: `localhost:3000` is shared with every other local project, and a
-  `theme` another app left in localStorage used to put screens into a mode they
-  were never checked against (`e2e/admin.spec.ts` guards this). Any new screen
-  must be checked in both themes — fields first.
+- **One theme: light, forced in `ThemeProvider`** (`forcedTheme="light"`, Owen
+  2026-12-08). There is no theme toggle. The provider still stores under its own
+  key, `e-embassy-theme`, never the generic `theme` (`e2e/admin.spec.ts` guards
+  that a foreign `theme` changes nothing).
 - **A field's fill is `bg-field`, never a fixed light value.** `--field` /
   `--field-focus` move with `--foreground`; `bg-ink-50` plus `text-foreground`
   is how you get near-white text on a near-white input.

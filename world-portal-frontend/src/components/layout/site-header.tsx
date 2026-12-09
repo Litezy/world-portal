@@ -2,11 +2,10 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 
 import { Menu, X } from "lucide-react";
 
-import { ThemeToggle } from "@/components/common/theme-toggle";
+import { PlatformDots } from "@/components/layout/platform-dots";
 import { Button } from "@/components/ui/button";
 import { mainNav } from "@/config/navigation";
 import { hero } from "@/content/landing";
@@ -15,7 +14,6 @@ import { useApplicantSession } from "@/features/applicant/hooks/use-applicant-se
 import { BasketButton } from "@/features/basket/components/basket-button";
 import { useScroll } from "@/hooks/use-scroll";
 import { cn } from "@/lib/utils";
-import { PlatformSwitcher } from "@/ws/nav/platform-switcher";
 import { WS_PLATFORM_LOGOS } from "@/ws/platform-switcher-logos";
 
 export type SiteHeaderProps = {
@@ -31,7 +29,6 @@ export type SiteHeaderProps = {
 };
 
 export function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
-  const router = useRouter();
   const [open, setOpen] = React.useState(false);
   const [loginModalOpen, setLoginModalOpen] = React.useState(false);
 
@@ -57,14 +54,20 @@ export function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
       >
         <div className="relative mx-auto flex h-[72px] max-w-[1420px] items-center justify-between gap-4 px-5 sm:px-8 lg:h-20 lg:px-12">
           <div className="flex shrink-0 items-center gap-1 text-white">
-            <PlatformSwitcher current="embassy" name="E-Embassy" variant="bar" />
-            {/* The swoosh at bar size + the name, like every platform's bar: the full lockup dwarfed the switcher. */}
-            <Link href="/" className="ml-2 flex shrink-0 items-center gap-2.5 rounded-md focus-visible:outline-none">
+            {/* The swoosh at bar size + the name, like every platform's bar. */}
+            <Link
+              href="/"
+              className="flex shrink-0 items-center gap-2.5 rounded-md focus-visible:outline-none"
+            >
               {/* eslint-disable-next-line @next/next/no-img-element -- a data URI */}
               <img src={WS_PLATFORM_LOGOS.embassy} alt="" className="h-[30px] w-auto" />
               <span className="flex flex-col leading-none">
-                <span className="text-[18px] font-extrabold tracking-[0.02em]">E-EMBASSY</span>
-                <span className="mt-[3px] text-[10.5px] font-semibold text-white/60">by WorldStreet</span>
+                <span className="text-[18px] font-extrabold tracking-[0.02em]">
+                  E-EMBASSY
+                </span>
+                <span className="mt-[3px] text-[10.5px] font-semibold text-white/60">
+                  by WorldStreet
+                </span>
               </span>
             </Link>
           </div>
@@ -102,7 +105,7 @@ export function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
               </Link>
             </Button>
 
-            <ThemeToggle className="text-white/90 hover:bg-white/10 hover:text-white" />
+            <PlatformDots current="embassy" name="E-Embassy" className="text-white" />
             <BasketButton />
             <Button asChild variant="solid" size="md" className="hidden lg:inline-flex">
               <Link href={hero.navCta.href}>{hero.navCta.label}</Link>
@@ -141,10 +144,6 @@ export function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
             ))}
           </ul>
           <div className="mt-4 flex flex-col gap-2">
-            <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-2">
-              <span className="text-sm font-medium text-white/80">Theme</span>
-              <ThemeToggle className="text-white/90 hover:bg-white/10 hover:text-white" />
-            </div>
             <Button
               asChild
               variant="outline"
